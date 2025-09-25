@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bubble Map Demo - Farcaster Mini App</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .demo-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+        
+        .demo-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .demo-header h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .demo-header p {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .demo-section {
+            margin-bottom: 40px;
+        }
+        
+        .demo-section h2 {
+            color: #333;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .bubble-demo {
+            border: 2px solid #eee;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        .bubble-demo-header {
+            background: #f8f9fa;
+            padding: 10px 15px;
+            font-weight: 600;
+            color: #333;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .bubble-demo-content {
+            height: 300px;
+            position: relative;
+        }
+        
+        .demo-controls {
+            padding: 15px;
+            background: #f8f9fa;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .demo-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: background 0.2s ease;
+        }
+        
+        .demo-btn:hover {
+            background: #5a6fd8;
+        }
+        
+        .demo-btn.secondary {
+            background: #6c757d;
+        }
+        
+        .demo-btn.secondary:hover {
+            background: #5a6268;
+        }
+        
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .feature-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .feature-item h3 {
+            margin-top: 0;
+            color: #333;
+        }
+        
+        .feature-item p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 0;
+        }
+        
+        .code-example {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 12px;
+            margin: 15px 0;
+        }
+        
+        .highlight {
+            color: #68d391;
+        }
+        
+        .keyword {
+            color: #fbb6ce;
+        }
+        
+        .string {
+            color: #faf089;
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        <div class="demo-header">
+            <h1>🔵 Bubble Map Demo</h1>
+            <p>Интерактивная визуализация данных для Farcaster Mini App</p>
+        </div>
+
+        <div class="demo-section">
+            <h2>Основные возможности</h2>
+            <div class="feature-list">
+                <div class="feature-item">
+                    <h3>🎯 Интерактивность</h3>
+                    <p>Кликайте по пузырькам для просмотра детальной информации. Hover эффекты и анимации.</p>
+                </div>
+                
+                <div class="feature-item">
+                    <h3>🎨 Категории данных</h3>
+                    <p>Цветовая кодировка по категориям: контент, активность, социальное, активы.</p>
+                </div>
+                
+                <div class="feature-item">
+                    <h3>📊 Физическая симуляция</h3>
+                    <p>Реалистичная физика с гравитацией, отталкиванием и затуханием.</p>
+                </div>
+                
+                <div class="feature-item">
+                    <h3>📱 Адаптивность</h3>
+                    <p>Оптимизировано для мобильных устройств и разных размеров экрана.</p>
+                </div>
+                
+                <div class="feature-item">
+                    <h3>🔄 Обновление данных</h3>
+                    <p>Динамическое обновление данных с плавными анимациями переходов.</p>
+                </div>
+                
+                <div class="feature-item">
+                    <h3>📤 Экспорт</h3>
+                    <p>Сохранение изображения карты и публикация в социальных сетях.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2>Демо #1: Обзор данных Farcaster</h2>
+            <div class="bubble-demo">
+                <div class="bubble-demo-header">
+                    📊 Основные метрики пользователя
+                </div>
+                <div class="bubble-demo-content" id="demo1">
+                    <!-- Bubble Map будет создана здесь -->
+                </div>
+                <div class="demo-controls">
+                    <button class="demo-btn" onclick="refreshDemo1()">🔄 Обновить</button>
+                    <button class="demo-btn secondary" onclick="randomizeDemo1()">🎲 Случайные данные</button>
+                    <button class="demo-btn secondary" onclick="resetDemo1()">↩️ Сброс</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2>Демо #2: Анализ активности</h2>
+            <div class="bubble-demo">
+                <div class="bubble-demo-header">
+                    📈 Метрики вовлеченности
+                </div>
+                <div class="bubble-demo-content" id="demo2">
+                    <!-- Bubble Map будет создана здесь -->
+                </div>
+                <div class="demo-controls">
+                    <button class="demo-btn" onclick="addBubbleDemo2()">➕ Добавить пузырек</button>
+                    <button class="demo-btn secondary" onclick="removeBubbleDemo2()">➖ Удалить пузырек</button>
+                    <button class="demo-btn secondary" onclick="animateDemo2()">✨ Анимация</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2>Пример кода</h2>
+            <p>Вот как легко создать свою bubble map:</p>
+            
+<div class="code-example">
+<span class="keyword">// Создание экземпляра Bubble Map</span>
+<span class="keyword">const</span> bubbleMap = <span class="keyword">new</span> <span class="highlight">BubbleMap</span>(<span class="string">'container-id'</span>, {
+    <span class="highlight">width</span>: <span class="string">400</span>,
+    <span class="highlight">height</span>: <span class="string">300</span>,
+    <span class="highlight">minRadius</span>: <span class="string">15</span>,
+    <span class="highlight">maxRadius</span>: <span class="string">45</span>,
+    <span class="highlight">animationSpeed</span>: <span class="string">0.02</span>
+});
+
+<span class="keyword">// Обновление данных</span>
+<span class="keyword">const</span> newData = [
+    { <span class="highlight">label</span>: <span class="string">'Посты'</span>, <span class="highlight">value</span>: <span class="string">156</span>, <span class="highlight">category</span>: <span class="string">'content'</span> },
+    { <span class="highlight">label</span>: <span class="string">'Лайки'</span>, <span class="highlight">value</span>: <span class="string">892</span>, <span class="highlight">category</span>: <span class="string">'engagement'</span> }
+];
+
+bubbleMap.<span class="highlight">updateData</span>(newData);
+</div>
+        </div>
+
+        <div class="demo-section">
+            <h2>Интеграция с Farcaster</h2>
+            <p>Bubble Map легко интегрируется с вашим Farcaster мини-приложением:</p>
+            
+            <div class="feature-list">
+                <div class="feature-item">
+                    <h3>🔗 Данные из Farcaster API</h3>
+                    <p>Автоматически загружайте статистику пользователя и обновляйте визуализацию.</p>
+                </div>
+                
+                <div class="feature-item">
+                    <h3>🖼️ Frames поддержка</h3>
+                    <p>Генерируйте изображения для Farcaster Frames с динамическими данными.</p>
+                </div>
+                
+                <div class="feature-item">
+                    <h3>📱 Мобильная оптимизация</h3>
+                    <p>Работает идеально в мобильных клиентах Farcaster.</p>
+                </div>
+                
+                <div class="feature-item">
+                    <h3>⚡ Высокая производительность</h3>
+                    <p>Оптимизировано для быстрой загрузки и плавной анимации.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Подключаем библиотеки -->
+    <script src="bubblemap.js"></script>
+    
+    <script>
+        // Глобальные переменные для демо
+        let demo1Map, demo2Map;
+        
+        // Инициализация демо после загрузки страницы
+        window.addEventListener('DOMContentLoaded', () => {
+            initDemo1();
+            initDemo2();
+        });
+        
+        function initDemo1() {
+            demo1Map = new BubbleMap('demo1', {
+                width: 350,
+                height: 300,
+                minRadius: 18,
+                maxRadius: 40
+            });
+        }
+        
+        function initDemo2() {
+            demo2Map = new BubbleMap('demo2', {
+                width: 350,
+                height: 300,
+                minRadius: 20,
+                maxRadius: 35
+            });
+            
+            // Загружаем данные активности
+            const engagementData = [
+                { label: 'Реакции', value: 1245, category: 'engagement', trend: 'up' },
+                { label: 'Комментарии', value: 456, category: 'engagement', trend: 'up' },
+                { label: 'Репосты', value: 289, category: 'engagement', trend: 'stable' },
+                { label: 'Цитаты', value: 134, category: 'engagement', trend: 'up' }
+            ];
+            
+            demo2Map.updateData(engagementData);
+        }
+        
+        function refreshDemo1() {
+            if (!demo1Map) return;
+            
+            // Генерируем новые случайные данные
+            const data = [
+                { label: 'Посты', value: Math.floor(Math.random() * 200) + 50, category: 'content', trend: 'up' },
+                { label: 'Лайки', value: Math.floor(Math.random() * 1000) + 200, category: 'engagement', trend: 'up' },
+                { label: 'Репосты', value: Math.floor(Math.random() * 300) + 100, category: 'engagement', trend: 'stable' },
+                { label: 'Подписчики', value: Math.floor(Math.random() * 500) + 150, category: 'social', trend: 'up' },
+                { label: 'NFT', value: Math.floor(Math.random() * 20) + 5, category: 'assets', trend: 'stable' }
+            ];
+            
+            demo1Map.updateData(data);
+        }
+        
+        function randomizeDemo1() {
+            if (!demo1Map) return;
+            
+            const categories = ['content', 'engagement', 'social', 'assets'];
+            const labels = ['Новый элемент', 'Тест', 'Случайный', 'Данные', 'Метрика'];
+            
+            const randomData = Array.from({ length: Math.floor(Math.random() * 5) + 3 }, () => ({
+                label: labels[Math.floor(Math.random() * labels.length)],
+                value: Math.floor(Math.random() * 800) + 50,
+                category: categories[Math.floor(Math.random() * categories.length)],
+                trend: ['up', 'down', 'stable'][Math.floor(Math.random() * 3)]
+            }));
+            
+            demo1Map.updateData(randomData);
+        }
+        
+        function resetDemo1() {
+            if (!demo1Map) return;
+            
+            const originalData = [
+                { label: 'Посты', value: 156, category: 'content', trend: 'up' },
+                { label: 'Лайки', value: 892, category: 'engagement', trend: 'up' },
+                { label: 'Репосты', value: 234, category: 'engagement', trend: 'down' },
+                { label: 'Подписчики', value: 421, category: 'social', trend: 'up' },
+                { label: 'Комментарии', value: 167, category: 'engagement', trend: 'stable' },
+                { label: 'NFT', value: 7, category: 'assets', trend: 'stable' }
+            ];
+            
+            demo1Map.updateData(originalData);
+        }
+        
+        function addBubbleDemo2() {
+            if (!demo2Map) return;
+            
+            const newBubbles = [
+                { label: 'Сохранения', value: Math.floor(Math.random() * 300) + 50, category: 'engagement', trend: 'up' },
+                { label: 'Упоминания', value: Math.floor(Math.random() * 150) + 20, category: 'engagement', trend: 'stable' },
+                { label: 'Клики', value: Math.floor(Math.random() * 500) + 100, category: 'engagement', trend: 'up' }
+            ];
+            
+            const randomBubble = newBubbles[Math.floor(Math.random() * newBubbles.length)];
+            demo2Map.addBubble(randomBubble);
+        }
+        
+        function removeBubbleDemo2() {
+            if (!demo2Map || demo2Map.bubbles.length <= 1) return;
+            
+            // Удаляем последний пузырек
+            demo2Map.bubbles.pop();
+        }
+        
+        function animateDemo2() {
+            if (!demo2Map) return;
+            
+            // Создаем волновой эффект
+            demo2Map.bubbles.forEach((bubble, index) => {
+                setTimeout(() => {
+                    bubble.radius = bubble.originalRadius * 1.5;
+                    setTimeout(() => {
+                        bubble.radius = bubble.originalRadius;
+                    }, 300);
+                }, index * 100);
+            });
+        }
+    </script>
+</body>
+</html>

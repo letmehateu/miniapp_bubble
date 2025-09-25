@@ -1,0 +1,431 @@
+/* Основные стили для Farcaster мини-приложения */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #333;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+#app {
+    max-width: 400px;
+    margin: 0 auto;
+    background: white;
+    min-height: 100vh;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Заголовок */
+.app-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 20px;
+    text-align: center;
+    border-radius: 0 0 20px 20px;
+}
+
+.app-header h1 {
+    font-size: 24px;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.subtitle {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* Основной контент */
+.app-main {
+    flex: 1;
+    padding: 20px;
+}
+
+.app-features {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.feature-card {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.feature-card h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.feature-card p {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 12px;
+    line-height: 1.4;
+}
+
+/* Кнопки */
+.btn {
+    background: none;
+    border: 2px solid;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    width: 100%;
+}
+
+.btn-primary {
+    border-color: #667eea;
+    color: #667eea;
+}
+
+.btn-primary:hover {
+    background: #667eea;
+    color: white;
+}
+
+.btn-secondary {
+    border-color: #764ba2;
+    color: #764ba2;
+}
+
+.btn-secondary:hover {
+    background: #764ba2;
+    color: white;
+}
+
+.btn-accent {
+    border-color: #ff6b6b;
+    color: #ff6b6b;
+}
+
+.btn-accent:hover {
+    background: #ff6b6b;
+    color: white;
+}
+
+/* Область контента */
+.content-area {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 20px;
+    min-height: 100px;
+    border: 2px dashed #ddd;
+    text-align: center;
+    color: #666;
+}
+
+.content-area.active {
+    border: 2px solid #667eea;
+    background: #f0f4ff;
+}
+
+/* Информация о пользователе */
+.user-info {
+    background: #e8f5e8;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-left: 4px solid #4caf50;
+}
+
+.user-info h2 {
+    color: #2e7d32;
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+.user-detail {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #c8e6c9;
+}
+
+.user-detail:last-child {
+    border-bottom: none;
+}
+
+.user-detail strong {
+    color: #2e7d32;
+}
+
+/* Футер */
+.app-footer {
+    background: #f8f9fa;
+    padding: 16px;
+    text-align: center;
+    color: #666;
+    font-size: 12px;
+    border-top: 1px solid #eee;
+}
+
+/* Анимации загрузки */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #667eea;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Уведомления */
+.notification {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #4caf50;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    opacity: 0;
+    animation: slideDown 0.3s ease forwards;
+}
+
+.notification.error {
+    background: #f44336;
+}
+
+.notification.warning {
+    background: #ff9800;
+}
+
+@keyframes slideDown {
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+/* Bubble Map стили */
+.bubble-map-container {
+    background: transparent;
+    border-radius: 12px;
+    padding: 0;
+    margin-top: 20px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.bubble-map-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 12px 12px 0 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.bubble-map-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+    margin: 0;
+}
+
+.bubble-map-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.bubble-map-btn {
+    background: none;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.bubble-map-btn:hover {
+    background: #f8f9fa;
+    border-color: #667eea;
+}
+
+.bubble-map-btn.active {
+    background: #667eea;
+    color: white;
+    border-color: #667eea;
+}
+
+.bubble-map-canvas-container {
+    position: relative;
+    height: 400px;
+    width: 100%;
+}
+
+.bubble-legend {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 11px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.legend-color {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+
+.bubble-tooltip {
+    position: absolute;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.bubble-tooltip.visible {
+    opacity: 1;
+}
+
+.bubble-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+    padding: 15px 20px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 0 0 12px 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.bubble-stat {
+    text-align: center;
+    padding: 8px;
+    border-radius: 6px;
+    background: rgba(102, 126, 234, 0.1);
+}
+
+.bubble-stat-value {
+    font-size: 16px;
+    font-weight: bold;
+    color: #667eea;
+    margin-bottom: 2px;
+}
+
+.bubble-stat-label {
+    font-size: 11px;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Анимация появления bubble map */
+.bubble-map-container.entering {
+    animation: bubbleMapEnter 0.5s ease-out forwards;
+}
+
+@keyframes bubbleMapEnter {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Пульсирующий эффект для активных элементов */
+.bubble-pulse {
+    animation: bubble-pulse 2s infinite;
+}
+
+@keyframes bubble-pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(102, 126, 234, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(102, 126, 234, 0);
+    }
+}
+
+/* Адаптивность */
+@media (max-width: 480px) {
+    #app {
+        max-width: 100%;
+    }
+    
+    .app-header {
+        border-radius: 0;
+    }
+    
+    .app-header h1 {
+        font-size: 20px;
+    }
+    
+    .bubble-map-header {
+        flex-direction: column;
+        gap: 10px;
+        align-items: stretch;
+    }
+    
+    .bubble-map-controls {
+        justify-content: center;
+    }
+    
+    .bubble-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .bubble-map-canvas-container {
+        height: 300px;
+    }
+}

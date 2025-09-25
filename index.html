@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Farcaster Mini App</title>
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Farcaster Frames meta tags -->
+    <meta name="fc:frame" content="vNext" />
+    <meta name="fc:frame:image" content="https://your-domain.com/frame-image.png" />
+    <meta name="fc:frame:button:1" content="Launch App" />
+    <meta name="fc:frame:post_url" content="https://your-domain.com/api/frame" />
+    
+    <!-- Open Graph meta tags -->
+    <meta property="og:title" content="My Farcaster Mini App" />
+    <meta property="og:description" content="Interactive mini app for Farcaster" />
+    <meta property="og:image" content="https://your-domain.com/og-image.png" />
+</head>
+<body>
+    <div id="app">
+        <header class="app-header">
+            <h1>🚀 My Farcaster Mini App</h1>
+            <p class="subtitle">Welcome to the decentralized future!</p>
+        </header>
+
+        <main class="app-main">
+            <div class="user-info" id="userInfo" style="display: none;">
+                <h2>User Information</h2>
+                <div id="userDetails"></div>
+            </div>
+
+            <section class="app-features">
+                <div class="feature-card">
+                    <h3>📊 Statistics</h3>
+                    <p>View your Farcaster activity and metrics</p>
+                    <button class="btn btn-primary" onclick="showStats()">Show Stats</button>
+                </div>
+
+                <div class="feature-card">
+                    <h3>💰 Wallet</h3>
+                    <p>Ethereum wallet integration</p>
+                    <button class="btn btn-secondary" onclick="connectWallet()">Connect Wallet</button>
+                </div>
+
+                <div class="feature-card">
+                    <h3>🎮 Interactive</h3>
+                    <p>Play games and interact with content</p>
+                    <button class="btn btn-accent" onclick="startInteraction()">Start</button>
+                </div>
+
+                <div class="feature-card">
+                    <h3>🔵 Crypto Bubble Map</h3>
+                    <p>Top 100 cryptocurrencies visualization</p>
+                    <button class="btn btn-primary" onclick="showBubbleMap()">Show Map</button>
+                </div>
+            </section>
+
+            <div id="content" class="content-area">
+                <p>Select a feature to get started!</p>
+            </div>
+        </main>
+
+        <footer class="app-footer">
+            <p>Built for the Farcaster ecosystem 🌟</p>
+        </footer>
+    </div>
+
+    <!-- Подключение внешних библиотек -->
+    <script src="https://unpkg.com/axios@1.6.0/dist/axios.min.js"></script>
+    <script src="crypto-data.js"></script>
+    <script src="bubblemap.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
